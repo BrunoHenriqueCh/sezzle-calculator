@@ -9,22 +9,27 @@ import (
 	"sezzle-calculator/backend/calculator"
 )
 
+// calculateRequest represents the expected JSON request body.
+// Pointers distinguish missing or null operands from valid zero values.
 type calculateRequest struct {
 	Operation string   `json:"operation"`
 	A         *float64 `json:"a"`
 	B         *float64 `json:"b"`
 }
 
+// CalculateResponse represents a successful calculation.
 type CalculateResponse struct {
 	Result float64 `json:"result"`
 }
 
+// ErrorResponse provides a consistent JSON error format.
 type ErrorResponse struct {
 	Error string `json:"error"`
 }
 
+// calculateHandler validates the request, delegates the calculation
+// to the calculator package and returns a JSON response.
 func calculateHandler(w http.ResponseWriter, r *http.Request) {
-
 	if r.Method != http.MethodPost {
 		w.Header().Set("Allow", http.MethodPost)
 		writeError(w, "Method not allowed", http.StatusMethodNotAllowed)
@@ -34,27 +39,28 @@ func calculateHandler(w http.ResponseWriter, r *http.Request) {
 	var request calculateRequest
 	var result float64
 
-	//handling to ensure the decoder does not ignore additional information
-	//  sent after the first JSON object
+	// Decode the JSON request body into a Go struct.
 	decoder := json.NewDecoder(r.Body)
 	err := decoder.Decode(&request)
 
 	if err != nil {
 		writeError(w, "Invalid request", http.StatusBadRequest)
+		return
 	}
 
-	//check whether we have reached the end of the request content
-	// after reading the first JSON object
+	// Reject additional JSON values or unexpected trailing content.
 	if decoder.Decode(&struct{}{}) != io.EOF {
 		writeError(w, "Invalid request", http.StatusBadRequest)
 		return
 	}
 
+	// Both operands must be present before dereferencing the pointers.
 	if request.A == nil || request.B == nil {
 		writeError(w, "Both operands are required", http.StatusBadRequest)
 		return
 	}
 
+	// Delegate arithmetic operations to the calculator package.
 	switch request.Operation {
 	case "add":
 		result = calculator.Add(*request.A, *request.B)
@@ -78,7 +84,7 @@ func calculateHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	//checks if the result is infinite, negative or positive or if it's not a number
+	// Reject infinite or NaN results because JSON cannot represent them.
 	if math.IsInf(result, 0) || math.IsNaN(result) {
 		writeError(w, "Invalid calculation result", http.StatusBadRequest)
 		return
@@ -93,9 +99,9 @@ func calculateHandler(w http.ResponseWriter, r *http.Request) {
 	if err := json.NewEncoder(w).Encode(response); err != nil {
 		log.Println("Failed to encode response:", err)
 	}
-
 }
 
+// writeError sends a consistent JSON error response with an HTTP status code.
 func writeError(w http.ResponseWriter, message string, status int) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)

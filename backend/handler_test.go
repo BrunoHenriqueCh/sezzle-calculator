@@ -219,8 +219,20 @@ func TestCalculateInvalidJSON(t *testing.T) {
 	calculateHandler(recorder, request)
 
 	if recorder.Code != http.StatusBadRequest {
-		t.Errorf("expected status %d, got %d",
+		t.Fatalf("expected status %d, got %d",
 			http.StatusBadRequest, recorder.Code)
+	}
+
+	var response ErrorResponse
+
+	err := json.Unmarshal(recorder.Body.Bytes(), &response)
+
+	if err != nil {
+		t.Fatalf("invalid JSON response: %v", err)
+	}
+
+	if response.Error != "Invalid request" {
+		t.Errorf("expected Invalid request, got %v", response.Error)
 	}
 }
 

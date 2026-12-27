@@ -1,0 +1,25 @@
+# Frontend dependencies and build
+node_modules/
+dist/
+
+# Generated coverage files
+coverage/
+coverage.out
+coverage.html
+
+# Environment variables
+.env
+.env.local
+
+# Backend binaries
+*.exe
+*.test
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

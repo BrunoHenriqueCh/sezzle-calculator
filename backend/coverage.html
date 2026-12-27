@@ -57,7 +57,7 @@
 				
 				<option value="file0">sezzle-calculator/backend/calculator/calculator.go (100.0%)</option>
 				
-				<option value="file1">sezzle-calculator/backend/handler.go (94.7%)</option>
+				<option value="file1">sezzle-calculator/backend/handler.go (89.7%)</option>
 				
 				<option value="file2">sezzle-calculator/backend/main.go (0.0%)</option>
 				
@@ -77,22 +77,28 @@
 
 import "errors"
 
+// Add returns the sum of two numbers.
 func Add(a, b float64) float64 {
         <span class="cov8" title="1">return a + b
 </span>}
 
+// Subtract returns the difference between two numbers.
 func Subtract(a, b float64) float64 {
         <span class="cov8" title="1">return a - b
 </span>}
 
+// Multiply returns the product of two numbers.
 func Multiply(a, b float64) float64 {
         <span class="cov8" title="1">return a * b
 </span>}
 
+// Divide returns the quotient of two numbers.
+// Division by zero returns an error.
 func Divide(a, b float64) (float64, error) {
         <span class="cov8" title="1">if b == 0 </span>{
                 <span class="cov8" title="1">return 0, errors.New("Cannot divide by 0")
 </span>        }
+
         <span class="cov8" title="1">return a / b, nil</span>
 }
 </pre>
@@ -108,22 +114,27 @@ import (
         "sezzle-calculator/backend/calculator"
 )
 
+// calculateRequest represents the expected JSON request body.
+// Pointers distinguish missing or null operands from valid zero values.
 type calculateRequest struct {
         Operation string   `json:"operation"`
         A         *float64 `json:"a"`
         B         *float64 `json:"b"`
 }
 
+// CalculateResponse represents a successful calculation.
 type CalculateResponse struct {
         Result float64 `json:"result"`
 }
 
+// ErrorResponse provides a consistent JSON error format.
 type ErrorResponse struct {
         Error string `json:"error"`
 }
 
+// calculateHandler validates the request, delegates the calculation
+// to the calculator package and returns a JSON response.
 func calculateHandler(w http.ResponseWriter, r *http.Request) {
-
         <span class="cov8" title="1">if r.Method != http.MethodPost </span>{
                 <span class="cov8" title="1">w.Header().Set("Allow", http.MethodPost)
                 writeError(w, "Method not allowed", http.StatusMethodNotAllowed)
@@ -133,27 +144,28 @@ func calculateHandler(w http.ResponseWriter, r *http.Request) {
         <span class="cov8" title="1">var request calculateRequest
         var result float64
 </span>
-        //handling to ensure the decoder does not ignore additional information
-        //  sent after the first JSON object
+        // Decode the JSON request body into a Go struct.
         <span class="cov8" title="1">decoder := json.NewDecoder(r.Body)
         err := decoder.Decode(&amp;request)
 </span>
         <span class="cov8" title="1">if err != nil </span>{
                 <span class="cov8" title="1">writeError(w, "Invalid request", http.StatusBadRequest)
-</span>        }
-
-        //check whether we have reached the end of the request content
-        // after reading the first JSON object
-        <span class="cov8" title="1">if decoder.Decode(&amp;struct{}{}) != io.EOF </span>{
-                <span class="cov8" title="1">writeError(w, "Invalid request", http.StatusBadRequest)
                 return
 </span>        }
 
+        // Reject additional JSON values or unexpected trailing content.
+        <span class="cov8" title="1">if decoder.Decode(&amp;struct{}{}) != io.EOF </span>{
+                <span class="cov0" title="0">writeError(w, "Invalid request", http.StatusBadRequest)
+                return
+</span>        }
+
+        // Both operands must be present before dereferencing the pointers.
         <span class="cov8" title="1">if request.A == nil || request.B == nil </span>{
                 <span class="cov8" title="1">writeError(w, "Both operands are required", http.StatusBadRequest)
                 return
 </span>        }
 
+        // Delegate arithmetic operations to the calculator package.
         <span class="cov8" title="1">switch request.Operation </span>{
         case "add":
                 <span class="cov8" title="1">result = calculator.Add(*request.A, *request.B)</span>
@@ -177,7 +189,7 @@ func calculateHandler(w http.ResponseWriter, r *http.Request) {
                 return</span>
         }
 
-        //checks if the result is infinite, negative or positive or if it's not a number
+        // Reject infinite or NaN results because JSON cannot represent them.
         <span class="cov8" title="1">if math.IsInf(result, 0) || math.IsNaN(result) </span>{
                 <span class="cov8" title="1">writeError(w, "Invalid calculation result", http.StatusBadRequest)
                 return
@@ -192,9 +204,9 @@ func calculateHandler(w http.ResponseWriter, r *http.Request) {
         <span class="cov8" title="1">if err := json.NewEncoder(w).Encode(response); err != nil </span>{
                 <span class="cov0" title="0">log.Println("Failed to encode response:", err)
 </span>        }
-
 }
 
+// writeError sends a consistent JSON error response with an HTTP status code.
 func writeError(w http.ResponseWriter, message string, status int) {
         <span class="cov8" title="1">w.Header().Set("Content-Type", "application/json")
         w.WriteHeader(status)
@@ -213,22 +225,24 @@ func writeError(w http.ResponseWriter, message string, status int) {
 
 import (
         "fmt"
+        "log"
         "net/http"
 )
 
 func main() {
+        // Register the HTTP endpoints.
         <span class="cov0" title="0">http.HandleFunc("/health", healthHandler)
         http.HandleFunc("/api/calculate", calculateHandler)
 </span>
-        <span class="cov0" title="0">fmt.Println("Server running on port 8080")
+        <span class="cov0" title="0">log.Println("Server running on port 8080")
 </span>
-        <span class="cov0" title="0">err := http.ListenAndServe(":8080", nil)
-</span>
-        <span class="cov0" title="0">if err != nil </span>{
-                <span class="cov0" title="0">fmt.Println("Server error:", err)
+        // Start the HTTP server and terminate if startup fails.
+        <span class="cov0" title="0">if err := http.ListenAndServe(":8080", nil); err != nil </span>{
+                <span class="cov0" title="0">log.Fatal("Server error:", err)
 </span>        }
 }
 
+// healthHandler provides a simple server availability check.
 func healthHandler(w http.ResponseWriter, r *http.Request) {
         <span class="cov0" title="0">fmt.Fprintln(w, "Server is running")
 </span>}

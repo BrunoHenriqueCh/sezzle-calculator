@@ -4,6 +4,8 @@ import (
 	"testing"
 )
 
+// Unit tests for arithmetic operations, including edge cases
+// such as negative numbers, decimal results and division by zero.
 func TestAdd(t *testing.T) {
 
 	//Arrange - Expected Value
