@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coverage generated="1798361278017" clover="3.2.0">
+  <project timestamp="1798361278017" name="All files">
+    <metrics statements="83" coveredstatements="76" conditionals="50" coveredconditionals="42" methods="22" coveredmethods="22" elements="155" coveredelements="140" complexity="0" loc="83" ncloc="83" packages="1" files="2" classes="2"/>
+    <file name="App.css" path="C:\Users\bruno\projects\sezzle project\frontend\src\App.css">
+      <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+    </file>
+    <file name="App.tsx" path="C:\Users\bruno\projects\sezzle project\frontend\src\App.tsx">
+      <metrics statements="83" coveredstatements="76" conditionals="50" coveredconditionals="42" methods="22" coveredmethods="22"/>
+      <line num="3" count="1" type="stmt"/>
+      <line num="8" count="1" type="stmt"/>
+      <line num="17" count="68" type="stmt"/>
+      <line num="19" count="68" type="stmt"/>
+      <line num="20" count="68" type="stmt"/>
+      <line num="22" count="68" type="stmt"/>
+      <line num="23" count="68" type="stmt"/>
+      <line num="24" count="68" type="stmt"/>
+      <line num="27" count="7" type="cond" truecount="1" falsecount="1"/>
+      <line num="28" count="0" type="stmt"/>
+      <line num="31" count="7" type="stmt"/>
+      <line num="32" count="7" type="stmt"/>
+      <line num="33" count="7" type="stmt"/>
+      <line num="36" count="7" type="stmt"/>
+      <line num="41" count="29" type="cond" truecount="1" falsecount="1"/>
+      <line num="42" count="0" type="stmt"/>
+      <line num="45" count="29" type="stmt"/>
+      <line num="48" count="29" type="cond" truecount="4" falsecount="0"/>
+      <line num="49" count="20" type="stmt"/>
+      <line num="50" count="20" type="stmt"/>
+      <line num="52" count="9" type="stmt"/>
+      <line num="57" count="1" type="cond" truecount="1" falsecount="1"/>
+      <line num="58" count="0" type="stmt"/>
+      <line num="62" count="1" type="stmt"/>
+      <line num="63" count="1" type="stmt"/>
+      <line num="64" count="1" type="stmt"/>
+      <line num="65" count="1" type="stmt"/>
+      <line num="66" count="1" type="stmt"/>
+      <line num="70" count="3" type="cond" truecount="1" falsecount="1"/>
+      <line num="71" count="0" type="stmt"/>
+      <line num="74" count="3" type="stmt"/>
+      <line num="76" count="3" type="cond" truecount="2" falsecount="0"/>
+      <line num="77" count="1" type="stmt"/>
+      <line num="78" count="1" type="stmt"/>
+      <line num="79" count="1" type="stmt"/>
+      <line num="83" count="2" type="cond" truecount="2" falsecount="0"/>
+      <line num="84" count="1" type="stmt"/>
+      <line num="89" count="2" type="cond" truecount="3" falsecount="1"/>
+      <line num="90" count="0" type="stmt"/>
+      <line num="93" count="2" type="stmt"/>
+      <line num="95" count="2" type="stmt"/>
+      <line num="97" count="2" type="cond" truecount="4" falsecount="0"/>
+      <line num="98" count="1" type="stmt"/>
+      <line num="100" count="1" type="stmt"/>
+      <line num="105" count="2" type="cond" truecount="3" falsecount="1"/>
+      <line num="106" count="0" type="stmt"/>
+      <line num="109" count="2" type="cond" truecount="1" falsecount="1"/>
+      <line num="110" count="0" type="stmt"/>
+      <line num="113" count="2" type="stmt"/>
+      <line num="116" count="2" type="cond" truecount="2" falsecount="0"/>
+      <line num="117" count="1" type="stmt"/>
+      <line num="119" count="1" type="stmt"/>
+      <line num="125" count="6" type="cond" truecount="2" falsecount="0"/>
+      <line num="131" count="1" type="stmt"/>
+      <line num="134" count="5" type="stmt"/>
+      <line num="135" count="5" type="stmt"/>
+      <line num="137" count="5" type="stmt"/>
+      <line num="139" count="5" type="stmt"/>
+      <line num="151" count="4" type="stmt"/>
+      <line num="154" count="4" type="cond" truecount="2" falsecount="0"/>
+      <line num="155" count="1" type="cond" truecount="1" falsecount="1"/>
+      <line num="156" count="1" type="stmt"/>
+      <line num="160" count="3" type="stmt"/>
+      <line num="161" count="3" type="stmt"/>
+      <line num="162" count="3" type="stmt"/>
+      <line num="163" count="3" type="stmt"/>
+      <line num="166" count="1" type="stmt"/>
+      <line num="169" count="5" type="stmt"/>
+      <line num="173" count="68" type="stmt"/>
+      <line num="200" count="1" type="stmt"/>
+      <line num="202" count="2" type="stmt"/>
+      <line num="203" count="1" type="stmt"/>
+      <line num="204" count="1" type="stmt"/>
+      <line num="205" count="1" type="stmt"/>
+      <line num="207" count="1" type="stmt"/>
+      <line num="208" count="10" type="stmt"/>
+      <line num="209" count="1" type="stmt"/>
+      <line num="210" count="1" type="stmt"/>
+      <line num="212" count="5" type="stmt"/>
+      <line num="213" count="6" type="stmt"/>
+      <line num="214" count="1" type="stmt"/>
+      <line num="215" count="4" type="stmt"/>
+      <line num="217" count="1" type="stmt"/>
+    </file>
+  </project>
+</coverage>
